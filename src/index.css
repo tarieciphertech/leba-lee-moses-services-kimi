@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-mist text-depth-900 font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+::selection {
+  @apply bg-current-light/40;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #2E9E5B;
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-conserve-dark;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-current px-6 py-3 font-display text-sm font-semibold text-white shadow-lg shadow-current/25 transition-all hover:bg-current-dark hover:shadow-xl hover:shadow-current/30 active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-depth-900/15 bg-white px-6 py-3 font-display text-sm font-semibold text-depth-900 transition-all hover:border-conserve hover:text-conserve-dark active:scale-[0.98];
+}
+
+.btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 bg-white/5 px-6 py-3 font-display text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-white/70 hover:bg-white/10 active:scale-[0.98];
+}
+
+/* Pipe-flow divider signature element */
+.pipe-divider {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.pipe-divider path {
+  stroke-dasharray: 8 10;
+  animation: flow 6s linear infinite;
+}
